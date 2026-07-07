@@ -1,0 +1,71 @@
+# ==========================================
+# Alfido Tech Internship - File Handling Task
+# Name: Merlin Blessy Y
+# ==========================================
+
+import os
+import shutil
+
+try:
+    # -------------------------------
+    # STEP 1: Write data to a text file
+    # -------------------------------
+    file = open("sample.txt", "w")
+    file.write("Welcome to Alfido Tech Internship!\n")
+    file.write("This file is created using Python.\n")
+    file.close()
+
+    print("Text file created successfully.")
+
+    # -------------------------------
+    # STEP 2: Read the text file
+    # -------------------------------
+    file = open("sample.txt", "r")
+    print("\nReading File:")
+    print(file.read())
+    file.close()
+
+    # -------------------------------
+    # STEP 3: Create a CSV file
+    # -------------------------------
+    csv_file = open("student.csv", "w")
+    csv_file.write("Name,Department\n")
+    csv_file.write("Keerthana,CSE\n")
+    csv_file.close()
+
+    print("CSV file created successfully.")
+
+    # -------------------------------
+    # STEP 4: Rename the text file
+    # -------------------------------
+    os.rename("sample.txt", "renamed_sample.txt")
+    print("File renamed successfully.")
+
+    # -------------------------------
+    # STEP 5: Create a new folder
+    # -------------------------------
+    folder = "Files"
+
+    if not os.path.exists(folder):
+        os.mkdir(folder)
+
+    # -------------------------------
+    # STEP 6: Move the renamed file
+    # -------------------------------
+    shutil.move("renamed_sample.txt", folder + "/renamed_sample.txt")
+    print("File moved successfully.")
+
+    # -------------------------------
+    # STEP 7: Delete the CSV file
+    # -------------------------------
+    os.remove("student.csv")
+    print("CSV file deleted successfully.")
+
+except FileNotFoundError:
+    print("Error: File not found.")
+
+except PermissionError:
+    print("Error: Permission denied.")
+
+except Exception as e:
+    print("An unexpected error occurred:", e)
